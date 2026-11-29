@@ -1,7 +1,8 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
 import { ProtectedRoute, RoleProtectedRoute } from './components/auth/RouteGuards';
 import { DashboardLayout } from './components/layout/DashboardLayout';
+import { API_BASE_URL } from './api/endpoints';
 
 import { LandingPage } from './pages/LandingPage';
 import { LoginPage } from './pages/LoginPage';
@@ -14,6 +15,15 @@ import { ComplaintsPage } from './pages/ComplaintsPage';
 import { AccessDeniedPage } from './pages/AccessDeniedPage';
 
 function App() {
+  // Automatically wake up the Render free-tier backend as soon as the site loads
+  useEffect(() => {
+    fetch(`${API_BASE_URL}/api/auth/login`, {
+      method: 'OPTIONS',
+    }).catch(() => {
+      // Ignore cold-start errors while the container spins up in the background
+    });
+  }, []);
+
   return (
     <Routes>
       {/* Public Pages */}
